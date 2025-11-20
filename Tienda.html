@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TejiBran — Tienda</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Rubik:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="logo" aria-label="TejiBran - inicio">
+          <img src="Imagenes/LogoBlanco.png" alt="TejiBran" />
+        </a>
+        <span class="brand-text">TejiBran</span>
+      </div>
+      <nav class="main-nav" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="tienda.html" aria-current="page">Tienda</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+
+        <!-- === BUSCADOR LOCAL (sin backend) === -->
+        <div class="container my-4">
+          <div class="row justify-content-center">
+            <div class="col-md-6 col-sm-10">
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="searchInput"
+                  class="form-control rounded-pill px-4"
+                  placeholder="Buscar productos..."
+                  aria-label="Buscar productos"
+                />
+                <button class="btn btn-primary rounded-pill ms-2 px-4" id="searchBtn">
+                  <i class="bi bi-search"></i> Buscar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="cart-btn"><span class="cart-icon">🛒</span> Carrito (<span id="cart-count">0</span>)</button>
+        <!-- Modal Detalles -->
+    <div id="modal-details" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-info"></div>
+        </div>
+    </div>
+    <!-- Modal Carrito -->
+    <div id="modal-cart" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Carrito de Compras</h2>
+            <div id="cart-items"></div>
+            <div id="cart-total"></div>
+            <button id="confirm-order">Confirmar Pedido</button>
+        </div>
+    </div>
+    <!-- Modal Confirmación -->
+    <div id="modal-confirm" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>¡Pedido Confirmado!</h2>
+            <p>Gracias por tu compra. Tu pedido está en proceso.</p>
+        </div>
+    </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cart modal shared (same markup as index) -->
+  <div id="cart-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-panel" role="document">
+      <button class="modal-close" aria-label="Cerrar carrito" data-close="true">&times;</button>
+      <div id="cart-content">
+        <h3 id="cart-modal-title">Tu carrito</h3>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-summary">
+          <div class="total">Total: <span id="cart-total">Bs 0.00</span></div>
+          <div class="cart-actions">
+            <button id="continue-shopping" class="btn">Seguir comprando</button>
+            <button id="checkout-btn" class="btn btn-primary">Pagar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <h1 class="section-title">Catálogo</h1>
+
+    <!-- Grid de 5 columnas x 4 filas => 20 productos -->
+    <section class="products-grid" aria-label="Lista de productos">
+      <article class="product-card" data-name="Producto 1" data-price="75.00">
+        <img src="Imagenes/products/Blusa de punto con ribete de perlas falsas en corpiño.jpg" alt="Blusa de punto con ribete de perlas falsas en corpiño">
+        <h3>Blusa de punto con ribete</h3>
+        <p class="price">Bs 120.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Bolso" data-price="90.00">
+        <img src="Imagenes/products/Bolso.jpg" alt="Producto 2">
+        <h3>Bolsos a Crochet</h3>
+        <p class="price">Bs 90.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Bufanda" data-price="45.00">
+        <img src="Imagenes/products/Bufanda.jpg" alt="Producto 3">
+        <h3>Bufanda</h3>
+        <p class="price">Bs 45.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Carteras" data-price="120.00">
+        <img src="Imagenes/products/Carteras.jpg" alt="Producto 4">
+        <h3>Carteras</h3>
+        <p class="price">Bs 120.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Estuche" data-price="60.00">
+        <img src="Imagenes/products/Estuche.jpg" alt="Producto 5">
+        <h3>Estuche</h3>
+        <p class="price">Bs 60.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Gorro" data-price="70.00">
+        <img src="Imagenes/products/Gorro.jpg" alt="Producto 6">
+        <h3>Gorro</h3>
+        <p class="price">Bs 70.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Guantes" data-price="65.00">
+        <img src="Imagenes/products/Guantes.jpg" alt="Producto 7">
+        <h3>Guantes</h3>
+        <p class="price">Bs 65.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Mochila" data-price="110.00">
+        <img src="Imagenes/products/Mochila.jpg" alt="Producto 8">
+        <h3>Mochila</h3>
+        <p class="price">Bs 110.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Funda de libro" data-price="55.00">
+        <img src="Imagenes/products/Funda de libro.jpg" alt="">
+        <h3>Funda de Libro</h3>
+        <p class="price">Bs 40.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Funda para Celular" data-price="48.00">
+        <img src="Imagenes/products/Funda para Celular.jpg" alt="">
+        <h3>Funda para Celular</h3>
+        <p class="price">Bs 48.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Funda Audifonos" data-price="140.00">
+        <img src="Imagenes/products/Funda_Audifonos.jpg" alt="">
+        <h3>Funda para Audifonos</h3>
+        <p class="price">Bs 60.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Gorrito Con Orejas" data-price="85.00">
+        <img src="Imagenes/products/Gorrito_Con_Orejas.jpg" alt="">
+        <h3>Gorrito con Orejas</h3>
+        <p class="price">Bs 85.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Llavero Cafe" data-price="49.00">
+        <img src="Imagenes/products/Llavero_Cafe.jpg" alt="">
+        <h3>Llavero Cafe</h3>
+        <p class="price">Bs 25.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Polera Kawaii Manga Larga" data-price="77.00">
+        <img src="Imagenes/products/Polera_Kawaii_Manga_Larga.jpg" alt="">
+        <h3>Polera Kawaaii Manga Larga</h3>
+        <p class="price">Bs 77.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Sujetador de Toma Todo" data-price="59.00">
+        <img src="Imagenes/products/Sujetador de Toma Todo.jpg" alt="">
+        <h3>Sujetador de Toma Todo</h3>
+        <p class="price">Bs 40.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Top Manga Larga" data-price="129.00">
+        <img src="Imagenes/products/Top_Manga_Larga.jpg" alt="">
+        <h3>Top Manga Larga</h3>
+        <p class="price">Bs 90.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Vestido" data-price="69.00">
+        <img src="Imagenes/products/Vestido.jpg" alt="">
+        <h3>Vestido</h3>
+        <p class="price">Bs 79.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Cartera A Crochet" data-price="92.00">
+        <img src="Imagenes/products/Cartera_A_Crochet.jpg" alt="">
+        <h3>Cartera a Crochet</h3>
+        <p class="price">Bs 92.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Bolsos" data-price="50.00">
+        <img src="Imagenes/products/Bolso.jpg" alt="">
+        <h3>Bolsos nuevos</h3>
+        <p class="price">Bs 50.00</p>
+        <button class="btn add-to-cart">Añadir al carrito</button>
+      </article>
+      <article class="product-card" data-name="Mochila" data-price="103.00"><img src="Imagenes/products/Mochila.jpg" alt=""><h3>Mochila</h3><p class="price">Bs 103.00</p><button class="btn add-to-cart">Añadir al carrito</button></article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="Imagenes/LogoBlanco.png" alt="TejiBran"/>
+        <p class="tagline">Aprende a tejer con Brandali Rioja.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="col">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="col">
+          <h4>Contacto</h4>
+          <ul>
+            <li>Email: <a href="mailto:info@tejibran.com">info@tejibran.com</a></li>
+            <li>Tel: +591 77430235</li>
+          </ul>
+        </div>
+
+        <div class="col newsletter">
+          <h4>Newsletter</h4>
+          <p>Suscríbete para ofertas.</p>
+          <form id="newsletter-form">
+            <input type="text" name="name" placeholder="Nombre" required />
+            <input type="email" name="email" placeholder="Correo electrónico" required />
+            <button class="btn btn-primary" type="submit">Suscribir</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; <span id="year"></span> TejiBran — Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="./js/JavaScript.js"></script>
+</body>
+</html>
